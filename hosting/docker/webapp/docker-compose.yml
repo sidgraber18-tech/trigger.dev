@@ -200,6 +200,7 @@ services:
     volumes:
       # registry-user:very-secure-indeed
       - ../registry/auth.htpasswd:/auth/htpasswd:ro
+      - registry:/var/lib/registry
     environment:
       REGISTRY_AUTH: htpasswd
       REGISTRY_AUTH_HTPASSWD_REALM: Registry Realm
@@ -283,6 +284,7 @@ services:
       - webapp
 
 volumes:
+  registry:
   clickhouse:
   postgres:
   redis:
